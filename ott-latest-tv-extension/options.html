@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StreamPulse Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="page">
+    <header class="page-header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+            <rect x="2.5" y="4.5" width="19" height="13" rx="3" stroke="currentColor" stroke-width="2"/>
+            <path d="M8 20.5h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M10 8.5l5 2.5-5 2.5V8.5z" fill="#fb7185"/>
+          </svg>
+        </div>
+        <div>
+          <h1>StreamPulse Settings</h1>
+          <p class="subtitle">Choose how StreamPulse fetches the latest TV series across OTT networks.</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="cards">
+      <section class="card">
+        <h2>Data Source</h2>
+        <p class="help">
+          <strong>TVmaze Live</strong> works immediately with zero setup and pulls daily global web/streaming releases across Netflix, Prime Video, Apple TV+, Disney+, Max, Hulu, Crunchyroll, and more.
+          Switch to <strong>TMDB</strong> with a free API key to browse <em>all</em> OTT watch providers available in your specific country (powered by JustWatch data).
+        </p>
+
+        <div class="radio-grid">
+          <label class="radio-card" id="sourceTvmazeCard">
+            <input type="radio" name="dataSource" value="tvmaze">
+            <div class="radio-body">
+              <div class="radio-title">TVmaze Live <span class="badge green">No Key Needed</span></div>
+              <div class="radio-desc">Global daily streaming episode drops grouped by TV series.</div>
+            </div>
+          </label>
+
+          <label class="radio-card" id="sourceTmdbCard">
+            <input type="radio" name="dataSource" value="tmdb">
+            <div class="radio-body">
+              <div class="radio-title">TMDB Catalog <span class="badge indigo">All Regional OTTs</span></div>
+              <div class="radio-desc">Regional OTT catalogs (Netflix, Prime, JioHotstar, SonyLIV, Zee5, Max, etc.) with official logos &amp; watch links.</div>
+            </div>
+          </label>
+        </div>
+      </section>
+
+      <section class="card" id="tmdbSection">
+        <h2>TMDB API Credentials</h2>
+        <p class="help">
+          Create a free account at
+          <a href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener noreferrer">themoviedb.org/settings/api</a>
+          and paste either your <strong>API Read Access Token (v4)</strong> or <strong>API Key (v3)</strong>. It is stored locally inside your browser only.
+        </p>
+
+        <label class="field">
+          <span>TMDB Token or API Key</span>
+          <div class="input-row">
+            <input type="password" id="tmdbKey" placeholder="Paste eyJ... Read Access Token or 32-char API key" autocomplete="off">
+            <button type="button" id="toggleKeyBtn" class="btn secondary">Show</button>
+            <button type="button" id="testTmdbBtn" class="btn secondary">Test</button>
+          </div>
+        </label>
+        <div id="testResult" class="inline-status hidden"></div>
+
+        <label class="field">
+          <span>Country / OTT Region</span>
+          <select id="regionSelect"></select>
+        </label>
+      </section>
+
+      <section class="card" id="gemini">
+        <h2>Gemini Flash AI <span class="badge indigo">Optional</span></h2>
+        <p class="help">
+          Connect your free Google AI Studio API key from
+          <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">aistudio.google.com/apikey</a>
+          to unlock <strong>Ask Gemini</strong> inside StreamPulse: get binge picks from your loaded OTT feed, spoiler-free "Why watch?" takes, and live Google Search–grounded answers about the newest releases across all OTT platforms.
+          Your key is stored locally inside your browser only.
+        </p>
+
+        <label class="field">
+          <span>Gemini API Key</span>
+          <div class="input-row">
+            <input type="password" id="geminiApiKey" placeholder="Paste your AIza... Gemini API key" autocomplete="off">
+            <button type="button" id="toggleGeminiKeyBtn" class="btn secondary">Show</button>
+            <button type="button" id="testGeminiBtn" class="btn secondary">Test</button>
+          </div>
+        </label>
+        <div id="geminiTestResult" class="inline-status hidden"></div>
+
+        <div class="field-grid">
+          <label class="field">
+            <span>Gemini Model</span>
+            <select id="geminiModelSelect"></select>
+          </label>
+          <label class="field hidden" id="geminiCustomModelWrap">
+            <span>Custom Model ID</span>
+            <input type="text" id="geminiCustomModel" placeholder="e.g. gemini-2.5-flash" autocomplete="off">
+          </label>
+        </div>
+
+        <label class="checkbox-row">
+          <input type="checkbox" id="geminiGroundingCheckbox">
+          <span>Enable Google Search grounding for live release verification &amp; source links</span>
+        </label>
+      </section>
+
+      <section class="card">
+        <h2>Preferences</h2>
+
+        <div class="field-grid">
+          <label class="field">
+            <span>Default Time Window</span>
+            <select id="defaultWindowSelect"></select>
+          </label>
+
+          <label class="field">
+            <span>TVmaze Default Country</span>
+            <select id="tvmazeCountrySelect">
+              <option value="ALL">Global (All Countries)</option>
+              <option value="US">United States (US)</option>
+              <option value="IN">India (IN)</option>
+              <option value="GB">United Kingdom (GB)</option>
+              <option value="CA">Canada (CA)</option>
+              <option value="AU">Australia (AU)</option>
+              <option value="JP">Japan (JP)</option>
+              <option value="KR">South Korea (KR)</option>
+              <option value="DE">Germany (DE)</option>
+              <option value="FR">France (FR)</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Cache Duration (minutes)</span>
+            <select id="cacheMinutesSelect">
+              <option value="15">15 minutes</option>
+              <option value="30">30 minutes</option>
+              <option value="60">1 hour</option>
+              <option value="180">3 hours</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="checkbox-row">
+          <input type="checkbox" id="showBadgeCheckbox">
+          <span>Show latest drop count badge on the Chrome toolbar icon</span>
+        </label>
+      </section>
+
+      <div class="footer-actions">
+        <div class="left-actions">
+          <button type="button" id="clearCacheBtn" class="btn secondary">Clear Cache</button>
+          <span id="saveStatus" class="save-status"></span>
+        </div>
+        <button type="button" id="saveBtn" class="btn primary">Save Settings</button>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="options.js"></script>
+</body>
+</html>
